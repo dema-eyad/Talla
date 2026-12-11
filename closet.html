@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>طَلّة | الخزانة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="طَلّة">
+      <span>طَلّة</span>
+    </a>
+    <nav>
+      <a href="manage.html">إضافة</a>
+      <a href="closet.html" class="active">الخزانة</a>
+      <a href="outfit.html" class="primary">اوتفت اليوم</a>
+    </nav>
+  </header>
+
+  <div class="theme-bar">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">
+      <span class="t-opt t-sun">☀️</span>
+      <span class="t-opt t-moon">🌙</span>
+    </button>
+  </div>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>الخزانة</h1>
+      <span class="count-badge" id="itemCount">0 قطع</span>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">طَلّة</div>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a><span>•</span>
+      <a href="outfit.html">اوتفت اليوم</a><span>•</span>
+      <a href="closet.html">الخزانة</a><span>•</span>
+      <a href="manage.html">إضافة</a>
+    </div>
+    <p class="footer-copy">© 2026 طَلّة — خزانتكِ الذكية</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/closet.js"></script>
+</body>
+</html>

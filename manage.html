@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>طَلّة | إضافة وإدارة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/manage.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" alt="طَلّة">
+      <span>طَلّة</span>
+    </a>
+    <nav>
+      <a href="manage.html" class="active">إضافة</a>
+      <a href="closet.html">الخزانة</a>
+      <a href="outfit.html" class="primary">اوتفت اليوم</a>
+    </nav>
+  </header>
+
+  <div class="theme-bar">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">
+      <span class="t-opt t-sun">☀️</span>
+      <span class="t-opt t-moon">🌙</span>
+    </button>
+  </div>
+
+  <main class="page">
+    <h1>إضافة وإدارة</h1>
+
+    <div class="sub-tabs" id="subTabs">
+      <button type="button" class="sub-tab active" data-pane="pane-add">قطعة جديدة</button>
+      <button type="button" class="sub-tab" data-pane="pane-sections">الأقسام</button>
+      <button type="button" class="sub-tab" data-pane="pane-pieces">قطعي</button>
+      <button type="button" class="sub-tab" data-pane="pane-backup">نسخ احتياطي</button>
+    </div>
+
+    <div class="manage-pane" id="pane-add">
+      <section class="box">
+        <h2>قطعة جديدة</h2>
+        <label class="file-btn">
+          <span class="upload-icon">📷</span>
+          <span>اختاري صورة القطعة</span>
+          <small>PNG, JPEG</small>
+          <input type="file" id="file" accept="image/*" hidden>
+        </label>
+        <div class="preview" id="preview"></div>
+
+        <input type="text" id="name" placeholder="اسم القطعة (مثلاً: بلوزة بيج)">
+        <div class="select-pair">
+          <select id="type"></select>
+          <select id="color"></select>
+        </div>
+        <select id="season">
+          <option value="all">كل المواسم</option>
+          <option value="winter">شتوي</option>
+          <option value="summer">صيفي</option>
+        </select>
+
+        <p class="hint">الأقسام المناسبة:</p>
+        <div class="chips" id="newSections"></div>
+
+        <button class="save-btn" id="saveBtn">حفظ القطعة</button>
+        <p class="msg" id="msg"></p>
+      </section>
+    </div>
+
+    <div class="manage-pane hidden" id="pane-sections">
+      <section class="box">
+        <h2>🏷️ الأقسام</h2>
+        <div class="chips" id="sectionList"></div>
+        <div class="row">
+          <input type="text" id="newSection" placeholder="اسم قسم جديد (مثلاً: عرس)">
+          <button class="small-btn" id="addSection">+ إضافة</button>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>أنواع القطع</h2>
+        <p class="hint">الأنواع اللي بتضيفيها بتطلع باللبسة أحياناً (اختياري). مثلاً: إكسسوارات، ساعات، نظارات.</p>
+        <div class="chips" id="typeList"></div>
+        <div class="row">
+          <input type="text" id="newType" placeholder="اسم نوع جديد (مثلاً: إكسسوارات)">
+          <button class="small-btn" id="addType">+ إضافة</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="manage-pane hidden" id="pane-pieces">
+      <section class="box">
+        <h2>👕 قطعي وأقسامها</h2>
+        <p class="hint">اضغطي على اسم القسم لتشغيله أو إيقافه لكل قطعة.</p>
+        <div id="pieceList"></div>
+      </section>
+    </div>
+
+    <div class="manage-pane hidden" id="pane-backup">
+      <section class="box">
+        <h2>☁️ نسخ احتياطي</h2>
+        <p class="hint">القطع الجديدة والأقسام بتنحفظ بهالجهاز بس. صدّري نسخة بين فترة وفترة.</p>
+        <div class="backup-row">
+          <button class="small-btn" id="exportBtn">تصدير</button>
+          <label class="small-btn outline">استيراد
+            <input type="file" id="importFile" accept=".json" hidden>
+          </label>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">طَلّة</div>
+    <div class="footer-links">
+      <a href="index.html">الرئيسية</a><span>•</span>
+      <a href="outfit.html">اوتفت اليوم</a><span>•</span>
+      <a href="closet.html">الخزانة</a><span>•</span>
+      <a href="manage.html">إضافة</a>
+    </div>
+    <p class="footer-copy">© 2026 طَلّة — خزانتكِ الذكية</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/manage.js"></script>
+  <script>
+    document.getElementById("subTabs").addEventListener("click", e => {
+      const btn = e.target.closest(".sub-tab");
+      if (!btn) return;
+      document.querySelectorAll(".sub-tab").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".manage-pane").forEach(p => p.classList.toggle("hidden", p.id !== btn.dataset.pane));
+    });
+  </script>
+</body>
+</html>
